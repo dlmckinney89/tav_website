@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creamed &amp; Baked – Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ---- CONTACT LAYOUT ---- */
+    .contact-section {
+      padding: 80px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ---- LEFT INFO ---- */
+    .contact-info h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: clamp(38px, 5vw, 56px);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .contact-info h2 span {
+      text-decoration: underline;
+      text-decoration-color: var(--tan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(92,64,51,0.9);
+      margin-bottom: 32px;
+    }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(92,64,51,0.08);
+      border-left: 4px solid var(--blush);
+      transition: transform 0.15s;
+    }
+
+    .info-row:hover { transform: translateX(4px); }
+    .info-row:nth-child(2) { border-color: var(--tan); }
+    .info-row:nth-child(3) { border-color: var(--brown); }
+    .info-row:nth-child(4) { border-color: var(--blush); }
+
+    .info-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .info-row h4 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .info-row p {
+      font-size: 13px;
+      color: rgba(92,64,51,0.85);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(92,64,51,0.2);
+    }
+
+    .social-ig {
+      background: var(--brown);
+      color: var(--cream);
+    }
+
+    .social-email {
+      background: var(--blush);
+      color: var(--brown);
+    }
+
+    /* ---- FORM ---- */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 44px 40px;
+      box-shadow: 0 8px 40px rgba(92,64,51,0.1);
+      border-top: 5px solid var(--tan);
+    }
+
+    .contact-form-wrap h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .contact-form-wrap h3 span {
+      text-decoration: underline;
+      text-decoration-color: var(--blush);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .contact-form-wrap .form-subtitle {
+      font-size: 14px;
+      color: rgba(92,64,51,0.8);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid rgba(214,167,122,0.5);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--brown);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--tan);
+      box-shadow: 0 0 0 3px rgba(214,167,122,0.3);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--brown);
+      color: var(--cream);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: #4a3228;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(92,64,51,0.35);
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: rgba(92,64,51,0.75);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ---- MARKET MAP ---- */
+    .market-section {
+      background: var(--brown);
+      padding: 80px 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(214,167,122,0.25) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .market-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .market-inner h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .market-inner h2 span { color: var(--blush); }
+
+    .market-inner p {
+      color: rgba(253,251,243,0.8);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: left;
+    }
+
+    .market-card {
+      background: rgba(253,251,243,0.08);
+      border: 1px solid rgba(253,251,243,0.2);
+      border-radius: 16px;
+      padding: 28px 22px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .market-card:hover {
+      background: rgba(244,198,194,0.15);
+      border-color: rgba(244,198,194,0.5);
+    }
+
+    .market-card .day-badge {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--brown);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .market-card .day-badge.alt {
+      background: var(--tan);
+    }
+
+    .market-card h4 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .market-card p {
+      font-size: 13px;
+      color: rgba(253,251,243,0.8);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 700px) {
+      .contact-section { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .market-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rainbow-stripe"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="section-label on-dark">Get In Touch</div>
+    <h1>Contact <span>Us</span></h1>
+    <p>Catering inquiries, wholesale orders, market bookings — we'd love to hear from you!</p>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+
+    <!-- Left: Info -->
+    <div class="contact-info">
+      <div class="section-label">Reach Out</div>
+      <h2>Let's <span>connect</span></h2>
+      <p>Whether you want to book us for a private event, inquire about catering, or just say hello — we're always excited to connect with our community.</p>
+
+      <div class="info-block">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <h4>Location</h4>
+            <p>Phoenix, Arizona<br>Serving the Greater Phoenix Metro Area</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📧</span>
+          <div>
+            <h4>Email Us</h4>
+            <p>dlmckinney89@icloud.com</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📸</span>
+          <div>
+            <h4>Instagram</h4>
+            <p>@CREAMEDANDBAKED<br>Daily updates, locations & specials</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div>
+            <h4>Market Hours</h4>
+            <p>Saturdays: 7AM–1PM<br>Sundays: 8AM–2PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="mailto:dlmckinney89@icloud.com" class="social-btn social-email">📧 Email Us</a>
+        <a href="#" class="social-btn social-ig">📸 Instagram</a>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="contact-form-wrap">
+      <h3>Send Us a <span>Message</span></h3>
+      <p class="form-subtitle">We respond within 24–48 hours. Catering inquiries welcome!</p>
+
+      <form action="#" method="post">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Jordan" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Smith" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(602) 555-0000">
+        </div>
+
+        <div class="form-group">
+          <label for="subject">What's this about?</label>
+          <select id="subject" name="subject">
+            <option value="">Select a topic...</option>
+            <option value="catering">Catering Inquiry</option>
+            <option value="wholesale">Wholesale / Bulk Order</option>
+            <option value="event">Private Event Booking</option>
+            <option value="market">Market Location Question</option>
+            <option value="media">Media / Press Inquiry</option>
+            <option value="general">General Question</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what's on your mind! Event details, date, number of guests, etc." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message 🌱</button>
+        <p class="form-note">We respect your privacy and will never share your information.</p>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- MARKET LOCATIONS -->
+  <section class="market-section">
+    <div class="market-inner">
+      <div class="section-label on-dark">Find Us</div>
+      <h2>Where to find us <span>this week</span></h2>
+      <p>We're at these markets regularly. Check Instagram for last-minute location updates and pop-ups!</p>
+      <div class="market-grid">
+        <div class="market-card">
+          <span class="day-badge">Every Saturday</span>
+          <h4>Uptown Farmers Market</h4>
+          <p>Central Phoenix<br>7:00 AM – 1:00 PM<br>5757 N Central Ave, Phoenix</p>
+        </div>
+        <div class="market-card">
+          <span class="day-badge">Every Sunday</span>
+          <h4>Old Town Scottsdale Market</h4>
+          <p>Old Town Scottsdale<br>8:00 AM – 2:00 PM<br>3806 N Brown Ave, Scottsdale</p>
+        </div>
+        <div class="market-card">
+          <span class="day-badge alt">Pop-Ups</span>
+          <h4>Special Events</h4>
+          <p>Various locations around Phoenix<br>Follow @CREAMEDANDBAKED<br>for weekly announcements</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rainbow-stripe"></div>
+
+  <footer>
+    <img class="footer-logo" src="images/logo.png" alt="Creamed &amp; Baked">
+    <p>Phoenix, Arizona &nbsp;·&nbsp; 100% Plant-Based &nbsp;·&nbsp; Made with Love</p>
+    <a class="ig" href="mailto:dlmckinney89@icloud.com">📧 dlmckinney89@icloud.com</a>
+    <p style="margin-top:16px;">&copy; 2025 Creamed &amp; Baked. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

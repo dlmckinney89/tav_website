@@ -1,0 +1,295 @@
+/* ===========================
+   CREAMED & BAKED – style.css
+   Shared styles for all pages
+   =========================== */
+
+/* Lato from Google Fonts (needs internet) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+/* Moving Skate: your downloaded font file in the fonts folder */
+@font-face {
+  font-family: 'Moving Skate';
+  src: url('fonts/Moving_Skate.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand colors */
+  --tan:    #d6a77a;
+  --blush:  #f4c6c2;
+  --cream:  #fdfbf3;
+  --brown:  #5c4033;
+  --ivory:  #fdf3e6;
+  --white:  #ffffff;
+
+  /* Fonts */
+  --font-script: 'Moving Skate', cursive;
+  --font-head:   'Lato', sans-serif;
+  --font-body:   'Lato', sans-serif;
+
+  --stripe-h: 10px;
+
+  /* Old variable names, so pages I haven't updated yet still work */
+  --black:  var(--brown);
+  --pink:   var(--blush);
+  --yellow: var(--tan);
+  --green:  var(--brown);
+  --light:  var(--cream);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--brown);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---- BRAND STRIPE ---- */
+.rainbow-stripe {
+  height: var(--stripe-h);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--blush) 0px,   var(--blush) 60px,
+    var(--tan)   60px,  var(--tan)   120px,
+    var(--brown) 120px, var(--brown) 180px
+  );
+}
+
+/* ---- NAV ---- */
+nav {
+  background: var(--cream);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--tan);
+  box-shadow: 0 4px 20px rgba(92,64,51,0.12);
+}
+
+.nav-logo {
+  display: block;
+  line-height: 0;
+  padding: 6px 0;
+  color: var(--brown);
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+nav ul li a {
+  display: block;
+  padding: 20px 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brown);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible,
+nav ul li a.active {
+  color: var(--brown);
+  background: var(--blush);
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--ivory);
+  color: var(--brown);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 13px;
+  border-top: 4px solid var(--tan);
+}
+
+footer a {
+  color: var(--brown);
+  text-decoration: none;
+}
+
+footer .footer-logo {
+  display: block;
+  height: 90px;
+  width: auto;
+  margin: 0 auto 8px;
+}
+
+footer .ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+footer .ig:hover { text-decoration: underline; }
+
+/* ---- SECTION LABEL ---- */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown);
+  background: rgba(214,167,122,0.2);
+  border: 1.5px solid var(--tan);
+  border-radius: 99px;
+  padding: 4px 14px;
+  margin-bottom: 12px;
+}
+
+/* Use on dark brown sections: <div class="section-label on-dark"> */
+.section-label.on-dark {
+  color: var(--blush);
+  background: rgba(244,198,194,0.12);
+  border-color: rgba(244,198,194,0.4);
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  padding: 14px 32px;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(92,64,51,0.2);
+}
+
+.btn-pink   { background: var(--blush); color: var(--brown); }
+.btn-yellow,
+.btn-green  { background: var(--brown); color: var(--cream); }
+.btn-outline {
+  background: transparent;
+  color: var(--brown);
+  border-color: var(--brown);
+}
+
+/* ---- PAGE HERO (inner pages) ---- */
+.page-hero {
+  background: var(--brown);
+  padding: 80px 2rem 70px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(214,167,122,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(244,198,194,0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(42px, 8vw, 80px);
+  color: var(--cream);
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+.page-hero h1 span { color: var(--blush); }
+
+.page-hero p {
+  font-size: 18px;
+  color: rgba(253,251,243,0.85);
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- CARD ---- */
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(92,64,51,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(214,167,122,0.35);
+}
+
+/* ---- SCRIPT FONT: large display headings only ----
+   "body" is in front of each selector so these rules win over the
+   <style> block inside index.html. Moving Skate has one weight,
+   so no bold here. */
+body .why-section h2,
+body .market-section h2,
+body .page-hero h1 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* Brush scripts look small, so give them extra size */
+body .why-section h2,
+body .market-section h2 {
+  font-size: clamp(40px, 6vw, 64px);
+}
+
+/* ---- SMALL SCREENS ---- */
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    padding: 0.5rem 1rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav ul li a { padding: 12px 14px; }
+}

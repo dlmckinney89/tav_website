@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creamed &amp; Baked – Order</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ---- ORDER LAYOUT ---- */
+    .order-section {
+      padding: 60px 2rem 90px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .order-section h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.2;
+      font-size: clamp(38px, 5vw, 56px);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .order-intro {
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      color: rgba(92,64,51,0.9);
+    }
+
+    .order-form {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(92,64,51,0.1);
+      border-top: 5px solid var(--tan);
+    }
+
+    .order-form fieldset {
+      border: none;
+      margin-bottom: 32px;
+    }
+
+    .order-form legend {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 16px;
+      padding: 0;
+    }
+
+    /* ---- MENU ITEMS ---- */
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(214,167,122,0.4);
+    }
+
+    .order-item:last-of-type { border-bottom: none; }
+
+    .order-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .item-info { flex: 1; }
+
+    .item-info label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 2px;
+    }
+
+    .item-info .item-desc {
+      font-size: 13px;
+      color: rgba(92,64,51,0.8);
+    }
+
+    .item-price {
+      font-weight: 700;
+      min-width: 56px;
+      text-align: right;
+    }
+
+    .order-item input[type="number"] {
+      width: 70px;
+      text-align: center;
+    }
+
+    /* ---- TOTAL ---- */
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ivory);
+      border: 2px solid var(--tan);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    /* ---- FORM FIELDS ---- */
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label,
+    .radio-row label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .order-form input[type="text"],
+    .order-form input[type="email"],
+    .order-form input[type="tel"],
+    .order-form input[type="date"],
+    .order-form input[type="number"],
+    .order-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid rgba(214,167,122,0.5);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--brown);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .order-form input[type="number"] { width: 70px; padding: 10px 8px; }
+
+    .order-form input:focus,
+    .order-form textarea:focus {
+      border-color: var(--tan);
+      box-shadow: 0 0 0 3px rgba(214,167,122,0.3);
+    }
+
+    .order-form textarea { resize: vertical; min-height: 90px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .radio-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .radio-row input { accent-color: var(--brown); width: 18px; height: 18px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--brown);
+      color: var(--cream);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .submit-btn:hover { background: #4a3228; transform: translateY(-2px); }
+
+    .form-msg {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 14px;
+      min-height: 20px;
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: rgba(92,64,51,0.8);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .order-form { padding: 24px 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .order-item { flex-wrap: wrap; }
+      .item-info { flex-basis: calc(100% - 90px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rainbow-stripe"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="order.html" class="active">Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <div class="section-label on-dark">Place an Order</div>
+    <h1>Order <span>Desserts</span></h1>
+    <p>Pick your treats, tell us when you need them, and we'll confirm your order by email.</p>
+  </header>
+
+  <main id="main-content">
+    <section class="order-section">
+      <h2>Build your order</h2>
+      <p class="order-intro">This is an order request. We'll confirm availability and payment details with you before anything is final. Please order at least 48 hours ahead.</p>
+
+      <form class="order-form" id="order-form" action="#" method="post">
+
+        <!-- STEP 1: ITEMS -->
+        <fieldset>
+          <legend>1. Choose your desserts</legend>
+
+          <div class="order-item">
+            <img src="images/shrtcake.jpeg" alt="Strawberry shortcake">
+            <div class="item-info">
+              <label for="item1">Strawberry Shortcake</label>
+              <span class="item-desc">Short description</span>
+            </div>
+            <span class="item-price">$6.00</span>
+            <input type="number" id="item1" name="Strawberry Shortcake" data-price="6" min="0" max="24" value="0">
+          </div>
+
+          <div class="order-item">
+            <img src="images/matcha.jpeg" alt="Matcha dessert">
+            <div class="item-info">
+              <label for="item2">Matcha</label>
+              <span class="item-desc">Short description</span>
+            </div>
+            <span class="item-price">$6.00</span>
+            <input type="number" id="item2" name="Matcha" data-price="6" min="0" max="24" value="0">
+          </div>
+
+          <div class="order-item">
+            <img src="images/matchacookie.jpeg" alt="Matcha cookie">
+            <div class="item-info">
+              <label for="item3">Matcha Cookie</label>
+              <span class="item-desc">Short description</span>
+            </div>
+            <span class="item-price">$4.00</span>
+            <input type="number" id="item3" name="Matcha Cookie" data-price="4" min="0" max="24" value="0">
+          </div>
+
+          <div class="order-item">
+            <img src="images/henny.jpeg" alt="Henny dessert">
+            <div class="item-info">
+              <label for="item4">Henny</label>
+              <span class="item-desc">Short description</span>
+            </div>
+            <span class="item-price">$6.00</span>
+            <input type="number" id="item4" name="Henny" data-price="6" min="0" max="24" value="0">
+          </div>
+
+          <div class="order-item">
+            <img src="images/strawlem.jpeg" alt="Strawberry lemon dessert">
+            <div class="item-info">
+              <label for="item5">Strawberry Lemon</label>
+              <span class="item-desc">Short description</span>
+            </div>
+            <span class="item-price">$6.00</span>
+            <input type="number" id="item5" name="Strawberry Lemon" data-price="6" min="0" max="24" value="0">
+          </div>
+
+          <div class="order-total">
+            <span>Estimated total</span>
+            <span id="total">$0.00</span>
+          </div>
+        </fieldset>
+
+        <!-- STEP 2: PICKUP / DELIVERY -->
+        <fieldset>
+          <legend>2. Pickup or delivery</legend>
+
+          <div class="radio-row">
+            <label><input type="radio" name="method" value="Market pickup" checked> Market pickup</label>
+            <label><input type="radio" name="method" value="Local delivery"> Local delivery</label>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date needed</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery address (delivery only)</label>
+            <input type="text" id="address" name="address" placeholder="Street, city, ZIP">
+          </div>
+        </fieldset>
+
+        <!-- STEP 3: CONTACT -->
+        <fieldset>
+          <legend>3. Your information</legend>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes or allergies</label>
+            <textarea id="notes" name="notes" placeholder="Occasion, writing on the box, allergies, etc."></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Send Order Request</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+        <p class="form-note">Clicking the button opens your email app with your order filled in. Press send there to finish.</p>
+      </form>
+    </section>
+  </main>
+
+  <div class="rainbow-stripe"></div>
+
+  <footer>
+    <img class="footer-logo" src="images/logo.png" alt="Creamed &amp; Baked">
+    <p>Phoenix, Arizona &nbsp;·&nbsp; 100% Plant-Based &nbsp;·&nbsp; Made with Love</p>
+    <a class="ig" href="contact.html">📱 @CREAMEDANDBAKED</a>
+    <p style="margin-top:16px;">&copy; 2025 Creamed &amp; Baked. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Where order requests are sent. Change this to your business email.
+    var ORDER_EMAIL = "dlmckinney89@icloud.com";
+
+    var form = document.getElementById("order-form");
+    var qtyInputs = document.querySelectorAll(".order-item input[type='number']");
+    var totalEl = document.getElementById("total");
+    var msgEl = document.getElementById("form-msg");
+
+    // Don't allow dates in the past
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, "0");
+    var dd = String(today.getDate()).padStart(2, "0");
+    document.getElementById("date").min = yyyy + "-" + mm + "-" + dd;
+
+    // Add up the estimated total
+    function updateTotal() {
+      var total = 0;
+      qtyInputs.forEach(function (input) {
+        total += (parseInt(input.value, 10) || 0) * parseFloat(input.dataset.price);
+      });
+      totalEl.textContent = "$" + total.toFixed(2);
+      return total;
+    }
+
+    qtyInputs.forEach(function (input) {
+      input.addEventListener("input", updateTotal);
+    });
+
+    // Build the email when the form is submitted
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var lines = [];
+      qtyInputs.forEach(function (input) {
+        var qty = parseInt(input.value, 10) || 0;
+        if (qty > 0) {
+          lines.push(qty + " x " + input.name);
+        }
+      });
+
+      if (lines.length === 0) {
+        msgEl.textContent = "Please choose at least one dessert.";
+        return;
+      }
+
+      var method = form.elements["method"].value;
+      var address = form.elements["address"].value.trim();
+
+      if (method === "Local delivery" && address === "") {
+        msgEl.textContent = "Please enter a delivery address, or choose market pickup.";
+        return;
+      }
+
+      msgEl.textContent = "";
+
+      var body =
+        "NEW ORDER REQUEST\n\n" +
+        "Items:\n" + lines.join("\n") + "\n\n" +
+        "Estimated total: " + totalEl.textContent + "\n" +
+        "Method: " + method + "\n" +
+        "Date needed: " + form.elements["date"].value + "\n" +
+        "Delivery address: " + (address || "n/a") + "\n\n" +
+        "Name: " + form.elements["fname"].value + " " + form.elements["lname"].value + "\n" +
+        "Email: " + form.elements["email"].value + "\n" +
+        "Phone: " + (form.elements["phone"].value || "n/a") + "\n\n" +
+        "Notes: " + (form.elements["notes"].value || "none");
+
+      window.location.href =
+        "mailto:" + ORDER_EMAIL +
+        "?subject=" + encodeURIComponent("Order Request – Creamed & Baked") +
+        "&body=" + encodeURIComponent(body);
+    });
+  </script>
+
+</body>
+</html>

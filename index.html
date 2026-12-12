@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creamed &amp; Baked – Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      background: var(--cream);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 30%, rgba(244,198,194,0.6) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 70%, rgba(214,167,122,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(253,243,230,0.9) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      border: 1.5px solid var(--tan);
+      border-radius: 99px;
+      padding: 5px 18px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      line-height: 0;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-logo {
+      width: min(620px, 100%);
+      height: auto;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(16px, 3vw, 22px);
+      color: rgba(92,64,51,0.8);
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-tagline span {
+      color: var(--brown);
+      border-bottom: 3px solid var(--tan);
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 36px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    /* floating shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .s1 { width:400px;height:400px;background:var(--blush);opacity:0.35;top:-120px;left:-100px; }
+    .s2 { width:300px;height:300px;background:var(--tan);opacity:0.2;bottom:-80px;right:-60px; }
+    .s3 { width:200px;height:200px;background:var(--blush);opacity:0.4;top:40%;right:8%; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ---- VALUES STRIP ---- */
+    .values-strip {
+      background: var(--blush);
+      padding: 18px 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .value-item {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--brown);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .value-dot {
+      width: 8px; height: 8px;
+      background: var(--brown);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ---- WHY SECTION ---- */
+    .why-section {
+      padding: 90px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .why-section h2 {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 5vw, 52px);
+      text-align: center;
+      margin-bottom: 50px;
+      line-height: 1.1;
+    }
+
+    .why-section h2 span {
+      text-decoration: underline;
+      text-decoration-color: var(--tan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(92,64,51,0.08);
+      border-top: 4px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(214,167,122,0.35);
+    }
+
+    .why-card:nth-child(1) { border-color: var(--blush); }
+    .why-card:nth-child(2) { border-color: var(--tan); }
+    .why-card:nth-child(3) { border-color: var(--brown); }
+
+    .why-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-card h3 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(92,64,51,0.85);
+    }
+
+    /* ---- MARKET SECTION ---- */
+    .market-section {
+      background: var(--brown);
+      padding: 90px 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(214,167,122,0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .market-section h2 {
+      font-family: var(--font-head);
+      font-size: clamp(30px, 5vw, 50px);
+      color: var(--cream);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .market-section h2 span { color: var(--blush); }
+
+    .market-section p {
+      color: rgba(253,251,243,0.8);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+
+    .market-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .market-card {
+      background: rgba(253,251,243,0.08);
+      border: 1px solid rgba(253,251,243,0.2);
+      border-radius: 16px;
+      padding: 28px 20px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .market-card:hover {
+      background: rgba(244,198,194,0.15);
+      border-color: rgba(244,198,194,0.5);
+    }
+
+    .market-card .day {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--blush);
+      margin-bottom: 6px;
+    }
+
+    .market-card .location {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .market-card .time {
+      font-size: 12px;
+      color: rgba(253,251,243,0.7);
+    }
+
+    @media (max-width: 700px) {
+      .why-grid, .market-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rainbow-stripe"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+    </a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">100% Plant-Based · Made Fresh Daily</div>
+      <h1 class="hero-title">
+        <img class="hero-logo" src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+      </h1>
+      <p class="hero-tagline">
+        <span>Thicc.</span> Healthy. <span>Intentional.</span>
+      </p>
+      <div class="hero-btns">
+        <a href="gallery.html" class="btn btn-pink">See Our Food</a>
+        <a href="contact.html" class="btn btn-outline">Find Us at Markets</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES STRIP -->
+  <div class="values-strip">
+    <div class="value-item"><span class="value-dot"></span>100% Plant-Based</div>
+    <div class="value-item"><span class="value-dot"></span>Made Fresh Daily</div>
+    <div class="value-item"><span class="value-dot"></span>Locally Sourced</div>
+    <div class="value-item"><span class="value-dot"></span>No Compromise on Flavor</div>
+    <div class="value-item"><span class="value-dot"></span>Phoenix, AZ</div>
+  </div>
+
+  <!-- WHY SECTION -->
+  <section class="why-section">
+    <div class="section-label">Why Choose Us</div>
+    <h2>Food that's <span>bold</span>, healthy &amp; intentional</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🌱</span>
+        <h3>Fully Plant-Based</h3>
+        <p>Every single item on our menu is 100% plant-based. No compromise, no exceptions. We believe you shouldn't have to sacrifice flavor to live your values.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🔥</span>
+        <h3>Bold Flavors</h3>
+        <p>We don't do bland. From our loaded breakfast sandwiches to our seasoned plates, every bite is crafted to hit hard and leave you wanting more.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">💚</span>
+        <h3>Community First</h3>
+        <p>We're not just a food business — we're part of the Phoenix community. We show up at local markets because we believe in breaking bread together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET SCHEDULE -->
+  <section class="market-section">
+    <div class="section-label on-dark">Find Us</div>
+    <h2>We're at your <span>local markets</span></h2>
+    <p>Fresh, hot, and ready. Find us at these markets every week around the Phoenix metro area.</p>
+    <div class="market-cards">
+      <div class="market-card">
+        <div class="day">Saturdays</div>
+        <div class="location">Uptown Farmers Market</div>
+        <div class="time">7:00 AM – 1:00 PM · Central Phoenix</div>
+      </div>
+      <div class="market-card">
+        <div class="day">Sundays</div>
+        <div class="location">Old Town Scottsdale Market</div>
+        <div class="time">8:00 AM – 2:00 PM · Scottsdale</div>
+      </div>
+      <div class="market-card">
+        <div class="day">Pop-Ups</div>
+        <div class="location">Follow @CREAMEDANDBAKED</div>
+        <div class="time">Check Instagram for weekly updates</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rainbow-stripe"></div>
+
+  <footer>
+    <img class="footer-logo" src="images/logo.png" alt="Creamed &amp; Baked">
+    <p>Phoenix, Arizona &nbsp;·&nbsp; 100% Plant-Based &nbsp;·&nbsp; Made with Love</p>
+    <a class="ig" href="contact.html">
+      📱 @CREAMEDANDBAKED
+    </a>
+    <p style="margin-top:16px;">&copy; 2025 Creamed &amp; Baked. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

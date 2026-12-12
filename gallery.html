@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creamed &amp; Baked – Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ---- GALLERY GRID ---- */
+    .gallery-section {
+      padding: 60px 2rem 90px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--brown);
+      position: relative;
+      aspect-ratio: 1;
+      box-shadow: 0 4px 20px rgba(92,64,51,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 36px rgba(214,167,122,0.4);
+    }
+
+    /* Featured item - spans 2 columns */
+    .gallery-item.featured {
+      grid-column: span 2;
+      aspect-ratio: 2/1;
+    }
+
+    /* Photos fill their box without stretching */
+    .gallery-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(92,64,51,0.9), transparent);
+      padding: 28px 18px 16px;
+      z-index: 2;
+    }
+
+    .food-label h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+
+    .gallery-item.featured .food-label h3 { font-size: 24px; }
+
+    .food-label p {
+      font-size: 13px;
+      color: rgba(253,251,243,0.9);
+    }
+
+    .food-tag {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--blush);
+      color: var(--brown);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      z-index: 3;
+    }
+
+    .food-tag.gold { background: var(--tan); }
+    .food-tag.dark { background: var(--brown); color: var(--cream); }
+
+    /* ---- CTA ---- */
+    .gallery-cta {
+      background: var(--brown);
+      padding: 80px 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(214,167,122,0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .gallery-cta h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.2;
+      font-size: clamp(38px, 5vw, 58px);
+      color: var(--cream);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .gallery-cta h2 span { color: var(--blush); }
+
+    .gallery-cta p {
+      color: rgba(253,251,243,0.85);
+      font-size: 15px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    /* ---- IG STRIP ---- */
+    .ig-strip {
+      padding: 60px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ig-strip h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.2;
+      font-size: clamp(36px, 5vw, 54px);
+      margin-bottom: 10px;
+    }
+
+    .ig-strip h2 span {
+      text-decoration: underline;
+      text-decoration-color: var(--tan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .ig-strip p {
+      color: rgba(92,64,51,0.9);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .ig-handle-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--brown);
+      color: var(--cream);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 22px;
+      padding: 16px 36px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .ig-handle-big:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(92,64,51,0.35);
+    }
+
+    @media (max-width: 700px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.featured { grid-column: span 2; }
+    }
+
+    @media (max-width: 500px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.featured { grid-column: span 1; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rainbow-stripe"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="section-label on-dark">Food Gallery</div>
+    <h1>Our <span>Food</span></h1>
+    <p>Every dessert is a statement. Bold, plant-based, and made with serious love.</p>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <section class="gallery-section">
+    <div class="gallery-grid">
+
+      <!-- Featured item -->
+      <div class="gallery-item featured">
+        <img src="images/shrtcake.jpeg" alt="Short & Thicc" loading="lazy">
+        <span class="food-tag gold">Fan Favorite</span>
+        <div class="food-label">
+          <h3> Short & Thicc</h3>
+          <p>Strawberry Shortcake Ice Cream</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item">
+        <img src="images/matcha.jpeg" alt="Matcha dessert" loading="lazy">
+        <span class="food-tag">Seasonal</span>
+        <div class="food-label">
+          <h3>Matcha Made In Heaven</h3>
+          <p>Strawberry Matcha Ice Cream</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item">
+        <img src="images/matchacookie.jpeg" alt="Strawberry Matcha cookie" loading="lazy">
+        <span class="food-tag dark">Fresh Baked</span>
+        <div class="food-label">
+          <h3>Matcha Made In Heaven Cookie</h3>
+          <p>Strawberry Matcha Cookie</p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery-item">
+        <img src="images/henny.jpeg" alt="Henny dessert" loading="lazy">
+        <span class="food-tag">Core Flavor</span>
+        <div class="food-label">
+          <h3>Chocolate Hennessy Cupcakes</h3>
+          <p>Short description of this dessert</p>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="gallery-item">
+        <img src="images/strawlem.jpeg" alt="Strawberry lemon dessert" loading="lazy">
+        <span class="food-tag gold">Chef's Pick</span>
+        <div class="food-label">
+          <h3>The Juice & The Squeeze</h3>
+          <p>Strawberry Lemonade Cookie</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="gallery-cta">
+    <h2>Want to see <span>today's menu?</span></h2>
+    <p>Our menu changes with the seasons and market days. Follow us on Instagram for daily updates!</p>
+    <a href="contact.html" class="btn btn-yellow">Find Us at a Market</a>
+  </section>
+
+  <!-- IG STRIP -->
+  <section class="ig-strip">
+    <div class="section-label">Follow the Journey</div>
+    <h2>We post <span>daily</span> on Instagram</h2>
+    <p>Behind-the-scenes, new desserts, market locations, and more. Don't miss a thing!</p>
+    <a href="contact.html" class="ig-handle-big">
+      📸 @CREAMEDANDBAKED
+    </a>
+  </section>
+
+  <div class="rainbow-stripe"></div>
+
+  <footer>
+    <img class="footer-logo" src="images/logo.png" alt="Creamed &amp; Baked">
+    <p>Phoenix, Arizona &nbsp;·&nbsp; 100% Plant-Based &nbsp;·&nbsp; Made with Love</p>
+    <a class="ig" href="contact.html">📱 @CREAMEDANDBAKED</a>
+    <p style="margin-top:16px;">&copy; 2025 Creamed &amp; Baked. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creamed &amp; Baked – About</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ---- STORY SECTION ---- */
+    .story-section {
+      padding: 90px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story-text .section-label { margin-bottom: 16px; }
+
+    .story-text h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .story-text h2 span {
+      text-decoration: underline;
+      text-decoration-color: var(--tan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .story-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(92,64,51,0.92);
+      margin-bottom: 16px;
+    }
+
+    .story-visual {
+      background: var(--ivory);
+      border: 3px solid var(--tan);
+      border-radius: 24px;
+      padding: 48px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(244,198,194,0.6) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .story-visual .story-logo {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-visual .tagline-bar {
+      display: inline-block;
+      background: var(--brown);
+      border-radius: 99px;
+      padding: 8px 22px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--cream);
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---- MISSION STRIP ---- */
+    .mission-strip {
+      background: linear-gradient(135deg, var(--blush), var(--tan));
+      padding: 60px 2rem;
+      text-align: center;
+    }
+
+    .mission-strip h2 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(24px, 4vw, 40px);
+      color: var(--brown);
+      line-height: 1.3;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ---- VALUES ---- */
+    .values-section {
+      padding: 90px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .values-section h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .values-section h2 span {
+      text-decoration: underline;
+      text-decoration-color: var(--tan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .values-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .value-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(92,64,51,0.08);
+      border-left: 4px solid var(--blush);
+      transition: transform 0.2s;
+    }
+
+    .value-row:nth-child(2) { border-color: var(--tan); }
+    .value-row:nth-child(3) { border-color: var(--brown); }
+    .value-row:nth-child(4) { border-color: var(--blush); }
+
+    .value-row:hover { transform: translateY(-3px); }
+
+    .value-num {
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 36px;
+      color: var(--tan);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .value-row h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .value-row p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(92,64,51,0.9);
+    }
+
+    /* ---- FOUNDER ---- */
+    .founder-section {
+      background: var(--brown);
+      padding: 90px 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(214,167,122,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 50%, rgba(244,198,194,0.18) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .founder-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .founder-inner .quote-mark {
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 80px;
+      color: var(--blush);
+      opacity: 0.5;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .founder-inner blockquote {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(20px, 3.5vw, 28px);
+      color: var(--cream);
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+
+    .founder-inner blockquote span { color: var(--blush); }
+
+    .founder-inner cite {
+      font-size: 14px;
+      color: rgba(253,251,243,0.8);
+      font-style: normal;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .founder-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 99px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pill-green  { background: rgba(253,251,243,0.12); color: var(--cream); border: 1px solid rgba(253,251,243,0.4); }
+    .pill-pink   { background: rgba(244,198,194,0.15); color: var(--blush); border: 1px solid rgba(244,198,194,0.5); }
+    .pill-yellow { background: rgba(214,167,122,0.2);  color: var(--tan);   border: 1px solid rgba(214,167,122,0.6); }
+
+    @media (max-width: 700px) {
+      .story-section { grid-template-columns: 1fr; }
+      .values-list   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rainbow-stripe"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="section-label on-dark">Our Story</div>
+    <h1>About <span>Us</span></h1>
+    <p>We're not just a food business. We're a movement — bold, plant-based, and unapologetically us.</p>
+  </div>
+
+  <!-- STORY SECTION -->
+  <section class="story-section">
+    <div class="story-text">
+      <div class="section-label">How It Started</div>
+      <h2>Born from <span>passion</span>,<br>fueled by flavor</h2>
+      <p>Creamed &amp; Baked started with a simple belief: that plant-based food should never be boring, bland, or uninspired. We set out to create food that makes people stop and say <em>"wait — this is vegan?!"</em></p>
+      <p>What began as a passion project in a home kitchen quickly grew into a presence at Phoenix-area farmers markets, where real community connection happens. We believe in showing up, serving people well, and making every bite count.</p>
+      <p>Our name is bold because we are bold. We're not apologizing for being big, flavorful, filling, and intentional about what we put in our bodies and yours.</p>
+    </div>
+    <div class="story-visual">
+      <img class="story-logo" src="images/logo.png" alt="Creamed &amp; Baked – Your Sweet Escape">
+      <div class="tagline-bar">Creamed · Healthy · Intentional</div>
+    </div>
+  </section>
+
+  <!-- MISSION STRIP -->
+  <div class="mission-strip">
+    <h2>"We exist to prove that eating plants can be the most satisfying, soulful, flavorful experience of your life."</h2>
+  </div>
+
+  <!-- VALUES SECTION -->
+  <section class="values-section">
+    <div class="section-label">What We Stand For</div>
+    <h2>Our <span>values</span> drive everything</h2>
+    <div class="values-list">
+      <div class="value-row">
+        <div class="value-num">01</div>
+        <div>
+          <h3>Intentional Eating</h3>
+          <p>We believe every meal is a choice and every choice matters. We craft food with intention — from ingredient sourcing to seasoning — so you can eat with purpose.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num">02</div>
+        <div>
+          <h3>No Compromise Flavor</h3>
+          <p>Vegan doesn't mean flavorless. We use bold spices, fresh ingredients, and creative techniques to make food that satisfies deeply — every single time.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num">03</div>
+        <div>
+          <h3>Community Roots</h3>
+          <p>We're a Phoenix business serving Phoenix people. Farmers markets aren't just where we sell — they're where we connect, share stories, and build something real.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num">04</div>
+        <div>
+          <h3>Body Positivity</h3>
+          <p>Healthy doesn't mean small. Thicc means nourished, satisfied, and whole. We celebrate every body and believe food should make you feel powerful, not guilty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER QUOTE -->
+  <section class="founder-section">
+    <div class="founder-inner">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        "I wanted to create food that felt like a <span>celebration</span> — food that says you deserve flavor, you deserve satisfaction, and you deserve to feel good about every bite."
+      </blockquote>
+      <cite>— Founder, Creamed &amp; Baked · Phoenix, AZ</cite>
+      <div class="founder-pills">
+        <span class="pill pill-green">100% Plant-Based</span>
+        <span class="pill pill-pink">Phoenix, AZ</span>
+        <span class="pill pill-yellow">Farmers Market Vendor</span>
+        <span class="pill pill-green">Made Fresh Daily</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="rainbow-stripe"></div>
+
+  <footer>
+    <img class="footer-logo" src="images/logo.png" alt="Creamed &amp; Baked">
+    <p>Phoenix, Arizona &nbsp;·&nbsp; 100% Plant-Based &nbsp;·&nbsp; Made with Love</p>
+    <a class="ig" href="contact.html">📱 @CREAMEDANDBAKED</a>
+    <p style="margin-top:16px;">&copy; 2025 Creamed &amp; Baked. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
